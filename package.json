@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "description": "Tool-aware loop control experiments for DeepSeek Harness",
+  "license": "MIT",
   "scripts": {
-    "day1": "node lessons/day1.mjs",
     "test": "npm run test:node && npm run test:acceptance",
     "test:node": "node --test tests/*.test.mjs",
     "test:acceptance": "python -m unittest discover -s tests -p test_agent_smoke.py",

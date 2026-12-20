@@ -4,14 +4,27 @@ Release commit: d1d75e3395b09e6acd84246578626c27b33581a5
 Source: https://github.com/GooDAnDReaDY/dsh-agent-loop-guard
 License: MIT, Copyright (c) 2026 GooDAnDReaDY.
 
-vendor/dsh-agent-loop-guard-0.2.24 preserves the published npm package.
-packages/loopguard/lib is a development copy of its lib directory. On day 1,
-all implementation files remain byte-identical; later changes belong here.
-The original MIT notice is preserved in both locations.
+Directory provenance:
+- vendor/dsh-agent-loop-guard-0.2.24/ preserves the published upstream npm
+  package verbatim (12 files verified by tools/verify-vendor.mjs against
+  SHA-256 digests in versions.json).
+- packages/loopguard/lib/ is the modified development copy derived from
+  upstream lib/:
+  - Modified from upstream: index.js, guard-state.js
+  - Newly added modules: tool-semantics.js, job-waits.js
+  - Unmodified upstream copies: assistant-output-state.js, client.js,
+    plugin-updater.js
+- The original upstream MIT license notice is preserved in both
+  vendor/dsh-agent-loop-guard-0.2.24/LICENSE and packages/loopguard/LICENSE.
 
-The runtime is supplied by @deepseek-ai/cordis, @deepseek-ai/dsh-tools and
-@deepseek-ai/schemastery. Exact versions are pinned in package-lock.json.
+Host runtime dependencies:
+- @deepseek-ai/cordis (4.0.5)
+- @deepseek-ai/dsh-tools (0.2.1-rc.2)
+- @deepseek-ai/schemastery (3.18.5)
+Exact dependency versions and integrity hashes are pinned in package-lock.json
+and versions.json.
 
-lab/probe.mjs and fixtures/failing_test.py were carried over from the local
-source audit. lab/native-harness.mjs adds lifecycle observations for teaching.
-The result-bridge mode is an explicit diagnostic control, not the new policy.
+Diagnostic harness note:
+- lab/native-harness.mjs provides a result-bridge mode (bridgeResult) strictly
+  as an explicit Group B diagnostic control over the unmodified upstream
+  package; it is not part of the working plugin policy.
